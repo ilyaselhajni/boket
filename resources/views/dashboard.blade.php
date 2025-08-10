@@ -241,15 +241,19 @@
             font-weight: 500;
         }
 
+        /* Enhanced Mobile Responsive Design */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media (max-width: 768px) {
             .navbar {
-                padding: 12px 16px;
-                flex-direction: column;
-                gap: 16px;
-            }
-
-            .nav-links {
-                gap: 20px;
+                padding: 16px 20px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
             }
 
             .container {
@@ -257,19 +261,105 @@
             }
 
             .welcome-section {
-                padding: 24px;
+                padding: 24px 20px;
+                border-radius: 16px;
+            }
+
+            .welcome-section h1 {
+                font-size: 28px;
+                line-height: 1.2;
+                margin-bottom: 8px;
+            }
+
+            .welcome-section p {
+                font-size: 16px;
+                line-height: 1.5;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .stat-card {
+                padding: 20px;
+            }
+
+            .stat-card h3 {
+                font-size: 24px;
+            }
+
+            .stat-card p {
+                font-size: 14px;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .action-card {
+                padding: 20px;
+            }
+
+            .action-card h3 {
+                font-size: 18px;
+            }
+
+            .action-card p {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo img {
+                height: 28px;
+            }
+
+            .container {
+                padding: 16px 12px;
+            }
+
+            .welcome-section {
+                padding: 20px 16px;
             }
 
             .welcome-section h1 {
                 font-size: 24px;
             }
 
-            .stats-grid {
-                grid-template-columns: 1fr;
+            .welcome-section p {
+                font-size: 15px;
             }
 
-            .actions-grid {
-                grid-template-columns: 1fr;
+            .stat-card {
+                padding: 16px;
+            }
+
+            .action-card {
+                padding: 16px;
+            }
+
+            .action-card h3 {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .welcome-section h1 {
+                font-size: 22px;
+            }
+
+            .container {
+                padding: 12px 8px;
             }
         }
     </style>
@@ -282,11 +372,11 @@
         </div>
 
         <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/explore">Explore</a></li>
-            <li><a href="/cabins">Cabins</a></li>
-            <li><a href="/homes">Homes</a></li>
-            <li><a href="/unique-stays">Unique Stays</a></li>
+            <li><a href="{{ route('home') }}">Home</a></li>
+            <li><a href="{{ route('listings') }}">Properties</a></li>
+            <li><a href="{{ route('cabins') }}">Cabins</a></li>
+            <li><a href="{{ route('homes') }}">Homes</a></li>
+            <li><a href="{{ route('unique.stays') }}">Unique Stays</a></li>
         </ul>
 
         <div class="user-menu">
@@ -297,6 +387,9 @@
                 @csrf
                 <button type="submit" class="logout-btn">Logout</button>
             </form>
+
+            <!-- Mobile Navigation Toggle -->
+            @include('components.mobile-nav')
         </div>
     </nav>
 
@@ -304,6 +397,19 @@
         @if(session('success'))
             <div class="success-message">
                 {{ session('success') }}
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 15px 20px; border-radius: 8px; margin-bottom: 30px; text-align: center;">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        @if(!Auth::user()->is_verified)
+            <div style="background: rgba(251, 191, 36, 0.2); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); padding: 20px; border-radius: 12px; margin-bottom: 30px; text-align: center;">
+                <h3 style="margin-bottom: 10px; color: #fbbf24;">Account Pending Approval</h3>
+                <p style="margin-bottom: 0; color: rgba(251, 191, 36, 0.9);">Your account is currently under review by our admin team. You'll be able to access all features once approved.</p>
             </div>
         @endif
 
@@ -337,16 +443,33 @@
 
         <div class="actions-grid">
             <div class="action-card">
-                <h3>Start Exploring</h3>
+                <h3>Browse Properties</h3>
                 <p>Discover unique accommodations and amazing experiences around the world.</p>
-                <a href="/explore" class="action-btn">Explore Now</a>
+                <a href="{{ route('listings') }}" class="action-btn">Browse Now</a>
             </div>
             <div class="action-card">
                 <h3>Become a Host</h3>
                 <p>Share your space with travelers and earn money by hosting on BOKET.</p>
-                <a href="/become-host" class="action-btn">Start Hosting</a>
+                @if(Auth::user()->is_verified)
+                    <a href="{{ route('host.create-property') }}" class="action-btn">Start Hosting</a>
+                @else
+                    <button class="action-btn" style="opacity: 0.5; cursor: not-allowed;" disabled>
+                        Account Approval Required
+                    </button>
+                @endif
             </div>
         </div>
     </div>
+
+    <!-- Chat Widget -->
+    @include('components.chat-widget', [
+        'owner' => 'CS',
+        'ownerName' => 'Customer Support',
+        'ownerRole' => 'Support Team',
+        'welcomeMessage' => "Hi! I'm here to help you with your BOKET experience. Whether you need help with bookings, account settings, or have any questions, I'm here to assist you!"
+    ])
+
+    <!-- Chat Widget Script -->
+    @include('components.chat-script')
 </body>
-</html> 
+</html>

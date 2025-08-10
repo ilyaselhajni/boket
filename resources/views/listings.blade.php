@@ -25,7 +25,7 @@
 </head>
 <body class="font-inter text-white min-h-screen bg-cover bg-center bg-fixed" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('/images/low-angle-shot-creative-modern-building-with-outstanding-architectural-twists.jpg?v=<?php echo time() . rand(1000,9999); ?>')">
     <!-- Navigation -->
-    <nav class="flex justify-between items-center px-12 py-6 border-b border-white/10 bg-black/20 backdrop-blur-sm">
+    <nav class="flex justify-between items-center px-4 sm:px-8 lg:px-12 py-4 sm:py-6 border-b border-white/10 bg-black/20 backdrop-blur-sm">
         <div class="flex items-center text-white font-playfair text-2xl font-normal tracking-wide">
             <img src="/images/logo.png?v=<?php echo time() . rand(1000,9999); ?>" alt="BOKET" class="h-10 w-auto mr-3 brightness-0 invert transition-all duration-300 hover:drop-shadow-lg">
             BOKET
@@ -37,26 +37,29 @@
             <li><a href="{{ route('unique.stays') }}" class="text-gray-300 hover:text-white no-underline text-sm uppercase tracking-wide transition-all duration-300">Unique Stays</a></li>
         </ul>
 
-        <div class="flex gap-5">
-            <a href="{{ route('become.host') }}" class="bg-transparent text-white border border-white/30 px-5 py-2.5 no-underline text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">Become a Host</a>
+        <div class="flex gap-5 items-center">
+            <a href="{{ route('become.host') }}" class="bg-transparent text-white border border-white/30 px-5 py-2.5 no-underline text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hidden sm:block">Become a Host</a>
             @auth
-                <a href="{{ route('dashboard') }}" class="bg-white text-gray-800 border-none px-5 py-2.5 no-underline text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="bg-white text-gray-800 border-none px-5 py-2.5 no-underline text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hidden sm:block">Dashboard</a>
             @else
-                <a href="{{ route('login') }}" class="bg-white text-gray-800 border-none px-5 py-2.5 no-underline text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">Sign In</a>
+                <a href="{{ route('login') }}" class="bg-white text-gray-800 border-none px-5 py-2.5 no-underline text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hidden sm:block">Sign In</a>
             @endauth
+
+            <!-- Mobile Navigation Toggle -->
+            @include('components.mobile-nav')
         </div>
     </nav>
 
     <!-- Main Content -->
-    <main class="px-12 py-12 max-w-7xl mx-auto bg-black/30 backdrop-blur-sm rounded-3xl mt-8 mb-8">
+    <main class="px-4 sm:px-8 lg:px-12 py-8 sm:py-12 max-w-7xl mx-auto bg-black/30 backdrop-blur-sm rounded-2xl sm:rounded-3xl mt-4 sm:mt-8 mb-4 sm:mb-8">
         <!-- Page Header -->
-        <div class="mb-12">
-            <h1 class="font-playfair text-5xl font-light mb-4 tracking-tight">Top-rated big Cottages</h1>
-            <p class="text-gray-400 text-lg">Discover our most beloved properties, rated by guests worldwide</p>
+        <div class="mb-8 sm:mb-12">
+            <h1 class="font-playfair text-3xl sm:text-4xl lg:text-5xl font-light mb-3 sm:mb-4 tracking-tight">Top-rated Cottages</h1>
+            <p class="text-gray-400 text-base sm:text-lg">Discover our most beloved properties, rated by guests worldwide</p>
         </div>
 
         <!-- Property Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             @foreach($properties as $property)
             <div class="group cursor-pointer">
                 <!-- Property Image -->
@@ -175,5 +178,16 @@
             });
         });
     </script>
+
+    <!-- Chat Widget -->
+    @include('components.chat-widget', [
+        'owner' => 'SM',
+        'ownerName' => 'Sarah Miller',
+        'ownerRole' => 'Property Manager',
+        'welcomeMessage' => "Hello! I'm Sarah, your property manager. I can help you find the perfect cottage or answer any questions about our listings. What are you looking for today?"
+    ])
+
+    <!-- Chat Widget Script -->
+    @include('components.chat-script')
 </body>
 </html>

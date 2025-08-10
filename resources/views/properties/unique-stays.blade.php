@@ -237,6 +237,9 @@
                     <a href="{{ route('register') }}" class="btn-primary">Sign Up</a>
                 </div>
             @endauth
+
+            <!-- Mobile Navigation Toggle -->
+            @include('components.mobile-nav')
         </div>
     </nav>
 
@@ -252,5 +255,16 @@
             <a href="{{ route('explore') }}" class="back-btn">Back to Explore</a>
         </div>
     </div>
+
+    <!-- Chat Widget -->
+    @include('components.chat-widget', [
+        'owner' => 'US',
+        'ownerName' => 'Unique Stays Expert',
+        'ownerRole' => 'Specialty Properties',
+        'welcomeMessage' => "Hi there! I specialize in unique and extraordinary accommodations. While we're curating our amazing unique stay listings, I can help you with information about special properties, what makes them unique, or answer any questions!"
+    ])
+
+    <!-- Chat Widget Script -->
+    @include('components.chat-script')
 </body>
-</html> 
+</html>

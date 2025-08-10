@@ -237,6 +237,9 @@
                     <a href="{{ route('register') }}" class="btn-primary">Sign Up</a>
                 </div>
             @endauth
+
+            <!-- Mobile Navigation Toggle -->
+            @include('components.mobile-nav')
         </div>
     </nav>
 
@@ -252,5 +255,16 @@
             <a href="{{ route('explore') }}" class="back-btn">Back to Explore</a>
         </div>
     </div>
+
+    <!-- Chat Widget -->
+    @include('components.chat-widget', [
+        'owner' => 'HS',
+        'ownerName' => 'Home Specialist',
+        'ownerRole' => 'Property Expert',
+        'welcomeMessage' => "Hello! I specialize in entire homes and apartments. While we're curating our amazing home listings, I can help you with information about whole home rentals, what to expect, or answer any questions!"
+    ])
+
+    <!-- Chat Widget Script -->
+    @include('components.chat-script')
 </body>
-</html> 
+</html>

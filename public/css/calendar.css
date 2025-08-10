@@ -1,0 +1,21 @@
+/* Calendar theming to match site (dark glass look, brand orange accents) */
+.fc-theme-standard .fc-scrollgrid,
+.fc-theme-standard td, .fc-theme-standard th { border-color: rgba(255,255,255,0.08); }
+
+.fc .fc-toolbar-title { color: #fff; font-weight: 600; letter-spacing: .3px; }
+.fc .fc-button-primary { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; }
+.fc .fc-button-primary:hover { background: rgba(255, 255, 255, 0.18); }
+.fc .fc-daygrid-day, .fc .fc-timegrid-slot { background: rgba(0,0,0,0.25); }
+.fc .fc-daygrid-day-number { color: #fff; }
+
+/* Booked ranges */
+.fc-event.booked { background: rgba(255, 138, 76, .2); border: 1px solid #ff8a4c; color: #ffb089; }
+
+/* Selected date range highlight */
+.selected-range { background: rgba(147, 197, 253, .2) !important; }
+
+/* Container */
+.calendar-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; padding: 16px; backdrop-filter: blur(10px); }
+.calendar-header { display:flex; align-items:center; justify-content:space-between; margin-bottom: 10px; }
+.calendar-title { color:#fff; font-size:16px; opacity:.9; }
+

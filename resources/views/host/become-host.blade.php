@@ -320,6 +320,9 @@
                 @csrf
                 <button type="submit" class="logout-btn">Logout</button>
             </form>
+
+            <!-- Mobile Navigation Toggle -->
+            @include('components.mobile-nav')
         </div>
     </nav>
 
@@ -401,5 +404,16 @@
             </form>
         </div>
     </div>
+
+    <!-- Chat Widget -->
+    @include('components.chat-widget', [
+        'owner' => 'HS',
+        'ownerName' => 'Host Support',
+        'ownerRole' => 'Hosting Specialist',
+        'welcomeMessage' => "Hi! I'm here to help you become a successful host on BOKET. I can answer questions about listing your property, pricing, hosting tips, and getting started. How can I assist you today?"
+    ])
+
+    <!-- Chat Widget Script -->
+    @include('components.chat-script')
 </body>
-</html> 
+</html>

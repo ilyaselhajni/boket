@@ -18,9 +18,33 @@
             box-sizing: border-box;
         }
 
-        body {
-          font-family: Georgia, 'Times New Roman', Times, serif 
+        .page-wrapper {
+            width: 100%;
+            max-width: 100vw;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Prevent any element from causing horizontal scroll */
+        * {
+            max-width: 100%;
+        }
+
+        /* Ensure all containers stay within bounds */
+        .container,
+        .hero-content,
+        .navbar,
+        .testimonials-container,
+        .date-picker-container {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            overflow-x: hidden;
+            max-width: 100%;
+            width: 100%;
         }
 
         body {
@@ -213,40 +237,166 @@
             font-size: 18px;
         }
 
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 20px 20px;
-                flex-direction: column;
-                gap: 20px;
+        /* Enhanced Mobile Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
             }
 
-            .nav-links {
-                gap: 20px;
+            .hero-description {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 20px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
             }
 
             .hero-content {
-                padding: 0 20px;
+                padding: 40px 20px;
                 text-align: center;
+                min-height: calc(100vh - 80px);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
             }
 
             .hero-description {
                 margin-left: 0;
                 max-width: 100%;
+                margin-bottom: 40px;
             }
 
             .hero-title {
-                font-size: 3rem;
+                font-size: 2.8rem;
+                line-height: 1.1;
+                margin-bottom: 20px;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+
+            /* Testimonials mobile optimization */
+            .testimonials-section {
+                padding: 60px 0;
+            }
+
+            .testimonials-container {
+                padding: 0 20px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .testimonial-card {
+                padding: 24px;
+            }
+
+            /* Date picker mobile optimization */
+            .date-selection-section {
+                padding: 60px 0;
+            }
+
+            .date-picker-container {
+                padding: 0 20px;
+            }
+
+            .date-picker-card {
+                max-width: 100%;
+                margin: 0 auto;
+                padding: 30px 20px;
+            }
+
+            .calendar-grid {
+                gap: 4px;
+                padding: 10px;
+            }
+
+            .calendar-day {
+                min-height: 40px;
+                font-size: 14px;
             }
         }
 
         @media (max-width: 480px) {
-            .nav-links {
-                display: none;
+            .hero-title {
+                font-size: 2.2rem;
+                line-height: 1.2;
             }
 
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .hero-content {
+                padding: 30px 16px;
+            }
+
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo img {
+                height: 28px;
+            }
+
+            /* Testimonials extra small screens */
+            .testimonial-card {
+                padding: 20px;
+            }
+
+            .testimonial-text {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+
+            .testimonial-author h4 {
+                font-size: 16px;
+            }
+
+            .testimonial-author p {
+                font-size: 12px;
+            }
+
+            /* Date picker extra small screens */
+            .date-picker-card {
+                padding: 20px 16px;
+            }
+
+            .calendar-day {
+                min-height: 36px;
+                font-size: 12px;
+            }
+
+            .calendar-grid {
+                gap: 2px;
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 360px) {
             .hero-title {
-                font-size: 2.5rem;
+                font-size: 1.8rem;
+            }
+
+            .hero-content {
+                padding: 20px 12px;
+            }
+
+            .navbar {
+                padding: 10px 12px;
             }
         }
 
@@ -451,56 +601,63 @@
 
         /* Booking Search Section */
         .booking-search-section {
-            padding: 60px 0;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
         }
 
         .booking-search-container {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            padding: 8px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            border: 3px solid #fbbf24;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+            border-radius: 24px;
+            padding: 12px;
+            box-shadow:
+                0 25px 80px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
         .booking-form {
             display: grid;
             grid-template-columns: 2fr 2fr 1.5fr 1fr;
-            gap: 2px;
+            gap: 3px;
             align-items: stretch;
         }
 
         .form-field {
-            padding: 20px 24px;
+            padding: 24px 28px;
             border: none;
-            background: white;
+            background: rgba(0, 0, 0, 0.3);
             position: relative;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            min-height: 70px;
-        }
-
-        .form-field:not(:last-child) {
-            border-right: 1px solid #e5e7eb;
+            min-height: 80px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .form-field:hover {
-            background: #f9fafb;
+            background: rgba(0, 0, 0, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
         .form-field label {
             font-size: 12px;
-            color: #6b7280;
-            font-weight: 500;
-            margin-bottom: 4px;
+            color: #e2e8f0;
+            font-weight: 600;
+            margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            opacity: 0.8;
         }
 
         .form-field input,
@@ -508,36 +665,509 @@
             border: none;
             background: transparent;
             font-size: 16px;
-            font-weight: 600;
-            color: #1f2937;
+            font-weight: 500;
+            color: white;
             outline: none;
             width: 100%;
         }
 
         .form-field input::placeholder {
-            color: #9ca3af;
+            color: rgba(255, 255, 255, 0.6);
             font-weight: 400;
         }
 
+        .form-field select {
+            color: white;
+            background: transparent;
+        }
+
+        .form-field select option {
+            background: #2d3748;
+            color: white;
+        }
+
         .search-btn {
-            background: #3b82f6;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
             color: white;
             border: none;
-            border-radius: 12px;
+            border-radius: 20px;
             font-size: 16px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .search-btn:hover {
-            background: #2563eb;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Date Picker Modal */
+        .date-picker-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .date-picker-modal.active {
+            display: flex;
+        }
+
+        .date-picker-content {
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow:
+                0 25px 80px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .date-picker-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .date-picker-header h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .date-picker-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .date-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .date-input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .date-input-group label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .date-input-group input {
+            padding: 12px 16px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+            background: rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .date-input-group input:focus {
+            outline: none;
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .date-picker-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn-cancel, .btn-apply {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .btn-apply {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+        }
+
+        .btn-apply:hover {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .chat-trigger {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .chat-trigger:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+            box-shadow: 0 12px 35px rgba(251, 191, 36, 0.5);
+        }
+
+        .chat-trigger svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .chat-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #ef4444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .chat-user-info h4 {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .chat-user-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            margin: 2px 0 0 0;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .chat-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-message {
+            display: flex;
+            flex-direction: column;
+            max-width: 80%;
+        }
+
+        .chat-message.owner {
+            align-self: flex-start;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .chat-message.owner .message-bubble {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-bottom-left-radius: 6px;
+        }
+
+        .chat-message.user .message-bubble {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            border-bottom-right-radius: 6px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+            padding: 0 4px;
+        }
+
+        .chat-message.owner .message-time {
+            align-self: flex-start;
+        }
+
+        .chat-message.user .message-time {
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            transition: all 0.3s ease;
+            max-height: 100px;
+            min-height: 40px;
+        }
+
+        .chat-input:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+        }
+
+        .chat-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .chat-send-btn {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+        }
+
+        .chat-send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .chat-send-btn svg {
+            width: 18px;
+            height: 18px;
+            color: white;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            border-bottom-left-radius: 6px;
+            max-width: 80px;
+            align-self: flex-start;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .chat-quick-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quick-action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #fbbf24;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .chat-window {
+                width: calc(100% - 40px);
+                max-width: calc(100vw - 40px);
+                height: calc(100vh - 140px);
+                bottom: 80px;
+                right: 20px;
+                left: 20px;
+            }
+
+            .chat-trigger {
+                width: 55px;
+                height: 55px;
+            }
         }
 
         /* Responsive adjustments */
@@ -675,6 +1305,290 @@
             backdrop-filter: blur(1px);
         }
 
+        /* Become a Host Section */
+        .host-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.85)),
+                        url('/images/low-angle-shot-creative-modern-building-with-outstanding-architectural-twists.jpg') center/cover;
+            position: relative;
+        }
+
+        .host-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .host-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2));
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fbbf24;
+            margin-bottom: 30px;
+        }
+
+        .host-badge span:first-child {
+            font-size: 16px;
+        }
+
+        .host-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            line-height: 1.1;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .host-title .line {
+            display: block;
+        }
+
+        .host-description {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 50px;
+        }
+
+        .host-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2));
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            flex-shrink: 0;
+        }
+
+        .benefit-text h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .benefit-text p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        .host-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.4;
+        }
+
+        .host-cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.3);
+        }
+
+        .host-cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(251, 191, 36, 0.4);
+        }
+
+        .host-pending {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .pending-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .pending-text h4 {
+            color: #fbbf24;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .pending-text p {
+            color: rgba(251, 191, 36, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .host-visual {
+            position: relative;
+        }
+
+        .host-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .host-main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .earnings-card {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            min-width: 200px;
+        }
+
+        .earnings-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .earnings-icon {
+            font-size: 1.2rem;
+        }
+
+        .earnings-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #22c55e;
+            margin-bottom: 5px;
+        }
+
+        .earnings-growth {
+            font-size: 0.85rem;
+            color: #22c55e;
+        }
+
+        .rating-card {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 15px 20px;
+            color: #1a1a1a;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 5px;
+        }
+
+        .rating-stars .star {
+            color: #fbbf24;
+            font-size: 16px;
+        }
+
+        .rating-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        /* Mobile Responsive for Host Section */
+        @media (max-width: 768px) {
+            .host-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                text-align: center;
+            }
+
+            .host-title {
+                font-size: 2.5rem;
+            }
+
+            .host-stats {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .host-main-image {
+                height: 300px;
+            }
+
+            .earnings-card {
+                position: static;
+                margin: 20px auto 0;
+                max-width: 250px;
+            }
+
+            .rating-card {
+                position: static;
+                margin: 20px auto 0;
+                max-width: 200px;
+            }
+        }
+
         .section-title {
             text-align: center;
             font-size: 2.5rem;
@@ -782,7 +1696,7 @@
         }
 
         .nav-arrow:hover {
-            background: rgba(79, 209, 197, 0.2);
+            /* background: rgba(79, 209, 197, 0.2); */
             border-color: #4fd1c7;
           
         }
@@ -800,6 +1714,7 @@
     </style>
 </head>
 <body>
+    <div class="page-wrapper">
     @if(session('success'))
         <div style="position: fixed; top: 20px; right: 20px; background: #10b981; color: white; padding: 16px 24px; border-radius: 12px; z-index: 1000; font-weight: 500; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); animation: slideIn 0.5s ease-out;">
             {{ session('success') }}
@@ -834,6 +1749,9 @@
                 @else
                     <a href="{{ route('login') }}" class="btn-primary hover:bg-gray-100 transition-all duration-300 rounded-lg">Sign In</a>
                 @endauth
+
+                <!-- Mobile Navigation Toggle -->
+                @include('components.mobile-nav')
             </div>
         </nav>
 
@@ -860,42 +1778,75 @@
     </div>
 
     <!-- Booking Search Section -->
-    <section class="booking-search-section">
+    {{-- <section class="booking-search-section">
         <div class="container">
             <div class="booking-search-container">
                 <form class="booking-form">
                     <div class="form-field">
-                        <label for="destination">Où allez-vous ?</label>
-                        <input type="text" id="destination" placeholder="Destination, ville, région..." />
+                        <label for="destination">Where are you going?</label>
+                        <input type="text" id="destination" placeholder="Search destinations..." />
                     </div>
 
                     <div class="form-field">
-                        <label for="dates">Date d'arrivée — Date de départ</label>
-                        <input type="text" id="dates" placeholder="Ajouter des dates" readonly />
+                        <label for="dates">Check-in — Check-out</label>
+                        <input type="text" id="dates" placeholder="Add dates" readonly value="" />
                     </div>
 
                     <div class="form-field">
-                        <label for="guests">Voyageurs</label>
+                        <label for="guests">Guests</label>
                         <select id="guests">
-                            <option value="2-adults-0-children-1-room">2 adultes · 0 enfant · 1 chambre</option>
-                            <option value="1-adult-0-children-1-room">1 adulte · 0 enfant · 1 chambre</option>
-                            <option value="2-adults-1-children-1-room">2 adultes · 1 enfant · 1 chambre</option>
-                            <option value="2-adults-2-children-1-room">2 adultes · 2 enfants · 1 chambre</option>
-                            <option value="2-adults-0-children-2-rooms">2 adultes · 0 enfant · 2 chambres</option>
+                            <option value="2-adults-0-children">2 adults · 0 children</option>
+                            <option value="1-adult-0-children">1 adult · 0 children</option>
+                            <option value="2-adults-1-children">2 adults · 1 child</option>
+                            <option value="2-adults-2-children">2 adults · 2 children</option>
+                            <option value="3-adults-0-children">3 adults · 0 children</option>
+                            <option value="4-adults-0-children">4 adults · 0 children</option>
                         </select>
                     </div>
 
                     <button type="submit" class="search-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <circle cx="11" cy="11" r="8"></circle>
                             <path d="m21 21-4.35-4.35"></path>
                         </svg>
-                        Rechercher
+                        Search
                     </button>
                 </form>
             </div>
         </div>
-    </section>
+    </section> --}}
+
+    <!-- Date Picker Modal -->
+    {{-- <div class="date-picker-modal" id="datePickerModal">
+        <div class="date-picker-content">
+            <div class="date-picker-header">
+                <h3>Select Your Dates</h3>
+                <p>Choose your check-in and check-out dates</p>
+            </div>
+            <div class="date-inputs">
+                <div class="date-input-group">
+                    <label for="checkin-input">Check-in</label>
+                    <input type="date" id="checkin-input" />
+                </div>
+                <div class="date-input-group">
+                    <label for="checkout-input">Check-out</label>
+                    <input type="date" id="checkout-input" />
+                </div>
+            </div>
+            <div class="date-picker-actions">
+                <button class="btn-cancel" id="cancelDates">Cancel</button>
+                <button class="btn-apply" id="applyDates">Apply Dates</button>
+            </div>
+        </div>
+    </div> --}}
+
+    <!-- Chat Widget -->
+    @include('components.chat-widget', [
+        'owner' => 'JD',
+        'ownerName' => 'John Doe',
+        'ownerRole' => 'Property Owner',
+        'welcomeMessage' => "Hi! I'm John, the owner of this beautiful property. I'd be happy to answer any questions you have about the house or help you schedule a viewing. How can I assist you today?"
+    ])
 
     @auth
     <!-- Date Selection Section -->
@@ -952,82 +1903,136 @@
     </div> --}}
 
     <!-- Testimonials Section -->
-    <div class="testimonials-section">
+    <!-- Become a Host Section -->
+    <div class="host-section">
         <div class="container">
-            <div class="testimonials-container">
-                <div class="testimonials-slider" id="testimonialsSlider">
-                    <div class="testimonial-card">
-                        <p class="testimonial-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">
-                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="Mickael Grants">
+            <div class="host-content">
+                <div class="host-text">
+                    <div class="host-badge">
+                        <span>💰</span>
+                        <span>Start Earning Today</span>
+                    </div>
+                    <h2 class="host-title">
+                        <span class="line">Turn your space into</span>
+                        <span class="line">an income stream</span>
+                    </h2>
+                    <p class="host-description">
+                        Join thousands of hosts who are earning extra income by sharing their unique spaces.
+                        From cozy apartments to luxury villas, every space has potential.
+                    </p>
+
+                    <div class="host-benefits">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
                             </div>
-                            <div class="author-info">
-                                <h4>Mickael Grants</h4>
-                                <span>CEO of Apple & Co Oranges</span>
+                            <div class="benefit-text">
+                                <h4>Easy Setup</h4>
+                                <p>List your space in minutes with our simple process</p>
                             </div>
                         </div>
-                        <div class="stars">
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
+
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <div class="benefit-text">
+                                <h4>24/7 Support</h4>
+                                <p>Our team is here to help you succeed every step of the way</p>
+                            </div>
+                        </div>
+
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <path d="M20 8v6"/>
+                                    <path d="M23 11h-6"/>
+                                </svg>
+                            </div>
+                            <div class="benefit-text">
+                                <h4>Quality Guests</h4>
+                                <p>All guests are verified for your peace of mind</p>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="testimonial-card">
-                        <p class="testimonial-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">
-                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Mickael Grants">
-                            </div>
-                            <div class="author-info">
-                                <h4>Mickael Grants</h4>
-                                <span>Co-founder of Guillaume</span>
-                            </div>
+                    <div class="host-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">$2,500</div>
+                            <div class="stat-label">Average monthly earnings</div>
                         </div>
-                        <div class="stars">
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
+                        <div class="stat-item">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-label">Host satisfaction rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Customer support</div>
                         </div>
                     </div>
 
-                    <div class="testimonial-card">
-                        <p class="testimonial-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">
-                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="Mickael Grants">
+                    @auth
+                        @if(Auth::user()->is_verified)
+                            <a href="{{ route('host.create-property') }}" class="host-cta-button">
+                                <span>Start Hosting</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14"/>
+                                    <path d="M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                        @else
+                            <div class="host-pending">
+                                <div class="pending-icon">⏳</div>
+                                <div class="pending-text">
+                                    <h4>Account Pending Approval</h4>
+                                    <p>Your account is being reviewed. You'll be able to start hosting once approved.</p>
+                                </div>
                             </div>
-                            <div class="author-info">
-                                <h4>Mickael Grants</h4>
-                                <span>CEO of Apple & Co Oranges</span>
-                            </div>
-                        </div>
-                        <div class="stars">
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                            <span class="star">★</span>
-                        </div>
-                    </div>
+                        @endif
+                    @else
+                        <a href="{{ route('register') }}" class="host-cta-button">
+                            <span>Get Started</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14"/>
+                                <path d="M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    @endauth
                 </div>
 
-                <div class="testimonial-nav">
-                    <button class="nav-arrow" id="prevBtn">
-                        <svg fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                        </svg>
-                    </button>
-                    <button class="nav-arrow" id="nextBtn">
-                        <svg fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
-                        </svg>
-                    </button>
+                <div class="host-visual">
+                    <div class="host-image-container">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop" alt="Beautiful hosting space" class="host-main-image">
+
+                        <div class="earnings-card">
+                            <div class="earnings-header">
+                                <div class="earnings-icon">💰</div>
+                                <span>This month</span>
+                            </div>
+                            <div class="earnings-amount">$3,247</div>
+                            <div class="earnings-growth">+23% from last month</div>
+                        </div>
+
+                        <div class="rating-card">
+                            <div class="rating-stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <div class="rating-text">4.9 • 127 reviews</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1089,24 +2094,274 @@
         }, 4000);
 
         // Booking form functionality
-        document.getElementById('dates').addEventListener('click', function() {
-            // You can integrate with a date picker library here
-            alert('Date picker would open here');
+        let checkInDate = null;
+        let checkOutDate = null;
+
+        // Date picker modal functionality
+        const datePickerModal = document.getElementById('datePickerModal');
+        const datesInput = document.getElementById('dates');
+        const checkinInput = document.getElementById('checkin-input');
+        const checkoutInput = document.getElementById('checkout-input');
+        const cancelBtn = document.getElementById('cancelDates');
+        const applyBtn = document.getElementById('applyDates');
+
+        // Format date for display
+        const formatDate = (date) => {
+            const options = { month: 'short', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        };
+
+        // Format date for input (YYYY-MM-DD)
+        const formatDateForInput = (date) => {
+            return date.toISOString().split('T')[0];
+        };
+
+        // Open date picker modal
+        datesInput.addEventListener('click', function() {
+            datePickerModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Set current values or defaults
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const nextWeek = new Date(today);
+            nextWeek.setDate(nextWeek.getDate() + 7);
+
+            if (!checkInDate) checkInDate = tomorrow;
+            if (!checkOutDate) checkOutDate = nextWeek;
+
+            checkinInput.value = formatDateForInput(checkInDate);
+            checkoutInput.value = formatDateForInput(checkOutDate);
+
+            // Set minimum dates
+            checkinInput.min = formatDateForInput(today);
+            checkoutInput.min = formatDateForInput(tomorrow);
         });
 
+        // Close modal
+        function closeModal() {
+            datePickerModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Cancel button
+        cancelBtn.addEventListener('click', closeModal);
+
+        // Click outside to close
+        datePickerModal.addEventListener('click', function(e) {
+            if (e.target === datePickerModal) {
+                closeModal();
+            }
+        });
+
+        // Update checkout minimum when checkin changes
+        checkinInput.addEventListener('change', function() {
+            const selectedCheckin = new Date(this.value);
+            const nextDay = new Date(selectedCheckin);
+            nextDay.setDate(nextDay.getDate() + 1);
+            checkoutInput.min = formatDateForInput(nextDay);
+
+            // If checkout is before new checkin, update it
+            if (new Date(checkoutInput.value) <= selectedCheckin) {
+                checkoutInput.value = formatDateForInput(nextDay);
+            }
+        });
+
+        // Apply dates
+        applyBtn.addEventListener('click', function() {
+            const checkinValue = checkinInput.value;
+            const checkoutValue = checkoutInput.value;
+
+            if (!checkinValue || !checkoutValue) {
+                alert('Please select both check-in and check-out dates');
+                return;
+            }
+
+            checkInDate = new Date(checkinValue);
+            checkOutDate = new Date(checkoutValue);
+
+            if (checkOutDate <= checkInDate) {
+                alert('Check-out date must be after check-in date');
+                return;
+            }
+
+            const dateString = `${formatDate(checkInDate)} — ${formatDate(checkOutDate)}`;
+            datesInput.value = dateString;
+            closeModal();
+        });
+
+        // Form submission
         document.querySelector('.booking-form').addEventListener('submit', function(e) {
             e.preventDefault();
             const destination = document.getElementById('destination').value;
             const dates = document.getElementById('dates').value;
             const guests = document.getElementById('guests').value;
 
-            if (!destination) {
-                alert('Veuillez saisir une destination');
+            if (!destination.trim()) {
+                alert('Please enter a destination');
+                return;
+            }
+
+            if (!dates) {
+                alert('Please select your dates');
                 return;
             }
 
             // Here you would typically redirect to search results
-            alert(`Recherche: ${destination}, ${dates || 'Dates non sélectionnées'}, ${guests}`);
+            alert(`Searching: ${destination}, ${dates}, ${guests.replace('-', ' ')}`);
+        });
+
+        // Set initial date on page load
+        window.addEventListener('load', function() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const nextWeek = new Date(today);
+            nextWeek.setDate(nextWeek.getDate() + 7);
+
+            checkInDate = tomorrow;
+            checkOutDate = nextWeek;
+
+            const dateString = `${formatDate(tomorrow)} — ${formatDate(nextWeek)}`;
+            document.getElementById('dates').value = dateString;
+        });
+
+        // Chat Widget Functionality
+        const chatTrigger = document.getElementById('chatTrigger');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatClose = document.getElementById('chatClose');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+        const chatNotification = document.getElementById('chatNotification');
+        const quickActionBtns = document.querySelectorAll('.quick-action-btn');
+
+        let isTyping = false;
+
+        // Toggle chat window
+        chatTrigger.addEventListener('click', function() {
+            chatWindow.classList.add('active');
+            chatNotification.style.display = 'none';
+            chatInput.focus();
+        });
+
+        chatClose.addEventListener('click', function() {
+            chatWindow.classList.remove('active');
+        });
+
+        // Auto-resize textarea
+        chatInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+        });
+
+        // Send message function
+        function sendMessage(message) {
+            if (!message.trim()) return;
+
+            // Add user message
+            const userMessage = createMessageElement(message, 'user');
+            chatMessages.appendChild(userMessage);
+
+            // Clear input
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+
+            // Scroll to bottom
+            scrollToBottom();
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Simulate owner response
+            setTimeout(() => {
+                hideTypingIndicator();
+                const responses = [
+                    "Thanks for your interest! I'd be happy to help you with that.",
+                    "Absolutely! Let me get back to you with more details.",
+                    "Great question! The property has many wonderful features.",
+                    "I can definitely arrange that for you. When would work best?",
+                    "Perfect! I'll send you more information right away."
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                const ownerMessage = createMessageElement(randomResponse, 'owner');
+                chatMessages.appendChild(ownerMessage);
+                scrollToBottom();
+            }, 1500 + Math.random() * 1000);
+        }
+
+        // Create message element
+        function createMessageElement(message, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+            messageDiv.innerHTML = `
+                <div class="message-bubble">${message}</div>
+                <div class="message-time">Just now</div>
+            `;
+
+            return messageDiv;
+        }
+
+        // Typing indicator
+        function showTypingIndicator() {
+            if (isTyping) return;
+            isTyping = true;
+
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+
+            chatMessages.appendChild(typingDiv);
+            scrollToBottom();
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+            isTyping = false;
+        }
+
+        // Scroll to bottom
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Send button click
+        chatSendBtn.addEventListener('click', function() {
+            sendMessage(chatInput.value);
+        });
+
+        // Enter key to send
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(chatInput.value);
+            }
+        });
+
+        // Quick action buttons
+        quickActionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const message = this.getAttribute('data-message');
+                sendMessage(message);
+
+                // Hide quick actions after first use
+                document.querySelector('.chat-quick-actions').style.display = 'none';
+            });
         });
 
         @auth
@@ -1322,5 +2577,9 @@
         document.head.appendChild(style);
         @endauth
     </script>
+
+    <!-- Chat Widget Script -->
+    @include('components.chat-script')
+    </div> <!-- End page-wrapper -->
 </body>
 </html>
