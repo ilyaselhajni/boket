@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Carbon\Carbon;
+
 
 class Booking extends Model
 {
@@ -28,15 +28,21 @@ class Booking extends Model
         'guest_phone',
         'cancellation_reason',
         'cancelled_at',
-        'confirmed_at'
+        'confirmed_at',
+        'check_in_at',
+        'check_out_at',
+        'duration_minutes'
     ];
 
     protected $casts = [
         'check_in' => 'date',
         'check_out' => 'date',
+        'check_in_at' => 'datetime',
+        'check_out_at' => 'datetime',
         'total_price' => 'decimal:2',
         'guests' => 'integer',
         'nights' => 'integer',
+        'duration_minutes' => 'integer',
         'cancelled_at' => 'datetime',
         'confirmed_at' => 'datetime'
     ];
@@ -44,6 +50,8 @@ class Booking extends Model
     protected $dates = [
         'check_in',
         'check_out',
+        'check_in_at',
+        'check_out_at',
         'cancelled_at',
         'confirmed_at',
         'created_at',

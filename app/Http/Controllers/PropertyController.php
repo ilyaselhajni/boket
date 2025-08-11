@@ -233,26 +233,43 @@ class PropertyController extends Controller
     public function getAvailability($propertyId, Request $request)
     {
         $property = Property::findOrFail($propertyId);
-        
-        $startDate = $request->get('start', now()->format('Y-m-d'));
-        $endDate = $request->get('end', now()->addMonths(3)->format('Y-m-d'));
 
-        $bookedDates = Booking::where('property_id', $property->id)
-                             ->where('status', '!=', 'cancelled')
-                             ->where(function($q) use ($startDate, $endDate) {
-                                 $q->whereBetween('check_in', [$startDate, $endDate])
-                                   ->orWhereBetween('check_out', [$startDate, $endDate])
-                                   ->orWhere(function($qq) use ($startDate, $endDate) {
-                                       $qq->where('check_in', '<=', $startDate)
-                                          ->where('check_out', '>=', $endDate);
-                                   });
-                             })
-                             ->get(['check_in', 'check_out'])
-                             ->toArray();
+        // FullCalendar sends ISO; support both date and datetime windows
+        $start = $request->get('start');
+        $end = $request->get('end');
+        $startAt = $start ? new \DateTime($start) : new \DateTime();
+        $endAt = $end ? new \DateTime($end) : (new \DateTime())->modify('+3 months');
+        $startStr = $startAt->format('Y-m-d H:i:s');
+        $endStr = $endAt->format('Y-m-d H:i:s');
+
+        // Pull bookings overlapping with the window at time precision
+        $bookings = Booking::where('property_id', $property->id)
+            ->where('status', '!=', 'cancelled')
+            ->where(function($q) use ($startStr, $endStr) {
+                $q->whereBetween('check_in_at', [$startStr, $endStr])
+                  ->orWhereBetween('check_out_at', [$startStr, $endStr])
+                  ->orWhere(function($qq) use ($startStr, $endStr) {
+                      $qq->where('check_in_at', '<=', $startStr)
+                         ->where('check_out_at', '>=', $endStr);
+                  });
+            })
+            ->get(['check_in_at', 'check_out_at', 'check_in', 'check_out']);
+
+        // Map to events array for FullCalendar
+        $events = $bookings->map(function($b) {
+            $start = $b->check_in_at ? $b->check_in_at->toIso8601String() : ($b->check_in ? $b->check_in->format('Y-m-dT00:00:00') : null);
+            $end = $b->check_out_at ? $b->check_out_at->toIso8601String() : ($b->check_out ? $b->check_out->format('Y-m-dT23:59:59') : null);
+            return [
+                'title' => 'Booked',
+                'start' => $start,
+                'end' => $end,
+                'allDay' => $b->check_in_at ? false : true,
+            ];
+        });
 
         return response()->json([
             'available' => true,
-            'booked_dates' => $bookedDates,
+            'events' => $events,
             'price_per_night' => $property->price
         ]);
     }

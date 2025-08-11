@@ -394,6 +394,28 @@
                 grid-template-columns: repeat(3, 1fr);
             }
         }
+    <style>
+        /* Availability Modal */
+        .availability-trigger { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); color:#fff; text-decoration:none; font-size:14px; }
+        .availability-trigger:hover { background:rgba(255,255,255,.12); }
+        .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter: blur(3px); display:none; align-items:center; justify-content:center; z-index: 1000; }
+        .modal-overlay.active { display:flex; }
+        .modal { width:min(980px, 92vw); max-height:86vh; background:rgba(17,24,39,.9); border:1px solid rgba(255,255,255,.12); border-radius:16px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+        .modal-header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,.08); }
+        .modal-title { color:#fff; font-weight:600; }
+        .modal-body { padding:12px; }
+        .modal-close { background:transparent; border:none; color:#cbd5e1; font-size:20px; cursor:pointer; }
+        .legend { display:flex; gap:16px; align-items:center; font-size:12px; color:#cbd5e1; opacity:.9; }
+        .legend-dot { width:10px; height:10px; border-radius:9999px; display:inline-block; }
+        .legend .booked { background:#ff8a4c; box-shadow:0 0 0 2px rgba(255,138,76,.25) inset; }
+        .legend .select { background:#3b82f6; box-shadow:0 0 0 2px rgba(59,130,246,.25) inset; }
+        .modal-left { display:flex; align-items:center; gap:12px; }
+        .legend { display:flex; gap:18px; align-items:center; font-size:12px; color:#cbd5e1; opacity:.9; }
+        .legend-item { display:flex; gap:6px; align-items:center; }
+        .modal-footer { padding:10px 16px; border-top:1px solid rgba(255,255,255,.08); display:flex; justify-content:flex-end; }
+        .modal-footer .tip { font-size:12px; color:#94a3b8; }
+
+        #availabilityCalendarModal { width:100%; min-height:520px; }
     </style>
 </head>
 <body>
@@ -500,19 +522,43 @@
                     <div class="price-period">per night</div>
                 </div>
 
+                <!-- Availability trigger button -->
+                <div style="margin:20px 0; display:flex;">
+                    <button class="availability-trigger" id="openAvailability">
+                        📅 Check Availability
+                    </button>
+                </div>
+
+                <!-- Availability Modal -->
+                <div class="modal-overlay" id="availabilityOverlay" aria-hidden="true">
+                    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="availabilityTitle">
+                        <div class="modal-header">
+                            <div class="modal-left">
+                                <div class="modal-title" id="availabilityTitle">Availability</div>
+                                <div class="legend">
+                                    <span class="legend-item"><i class="legend-dot booked"></i><span>Orange = booked</span></span>
+                                    <span class="legend-item"><i class="legend-dot select"></i><span>Blue = your selection</span></span>
+                                </div>
+                            </div>
+                            <button class="modal-close" id="closeAvailability" aria-label="Close">×</button>
+                        </div>
+                        <div class="modal-body">
+                            <div id="availabilityCalendarModal"></div>
+                        </div>
+                        <div class="modal-footer">
+                            <div class="tip">Press Esc to close the modal</div>
+                        </div>
+                    </div>
+                <!-- Keyboard tip -->
+                <div style="font-size:12px;color:#94a3b8;opacity:.9;margin-top:-10px;margin-bottom:8px;">Press Esc to close the modal</div>
+
+                </div>
+
                 <!-- Seller Info -->
                 <div class="seller-info">
                     <div class="seller-avatar">
                         {{ strtoupper(substr($property->seller->name ?? 'John Doe', 0, 1)) }}{{ strtoupper(substr(explode(' ', $property->seller->name ?? 'John Doe')[1] ?? 'D', 0, 1)) }}
                     </div>
-                <!-- Availability Calendar (separate section under features) -->
-                <div class="calendar-card" style="margin-top:30px;">
-                    <div class="calendar-header">
-                        <div class="calendar-title">Availability</div>
-                        <div style="font-size:12px;color:#cbd5e1;opacity:.9">Orange = booked, Blue = your selection</div>
-                    </div>
-                    <div id="availabilityCalendar"></div>
-                </div>
 
                     <div class="seller-details">
                         <h4>{{ $property->seller->name ?? 'John Doe' }}</h4>
@@ -535,13 +581,13 @@
                     <input type="hidden" name="property_id" value="{{ $property->id ?? 1 }}">
 
                     <div class="form-group">
-                        <label class="form-label">Check-in Date</label>
-                        <input type="date" name="check_in" class="form-input" required>
+                        <label class="form-label">Check-in</label>
+                        <input type="datetime-local" name="check_in_at" class="form-input" required>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Check-out Date</label>
-                        <input type="date" name="check_out" class="form-input" required>
+                        <label class="form-label">Check-out</label>
+                        <input type="datetime-local" name="check_out_at" class="form-input" required>
                     </div>
 
                     <div class="form-group">
@@ -583,13 +629,19 @@
         }
 
         // Availability Calendar setup
-        document.addEventListener('DOMContentLoaded', async function() {
-            const calendarEl = document.getElementById('availabilityCalendar');
-            if (!calendarEl) return;
+        let calendarModalInstance = null;
+        function initAvailabilityCalendar() {
+            const calendarEl = document.getElementById('availabilityCalendarModal');
+            if (!calendarEl || typeof FullCalendar === 'undefined') return;
 
-            const calendar = new FullCalendar.Calendar(calendarEl, {
-                initialView: 'dayGridMonth',
+            calendarModalInstance = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'timeGridWeek',
                 height: 'auto',
+                slotMinTime: '05:00:00',
+                slotMaxTime: '23:00:00',
+                expandRows: true,
+                titleFormat: { year: 'numeric', month: 'short', day: 'numeric' },
+                buttonText: { today: 'today', month: 'month', week: 'week', day: 'day' },
                 headerToolbar: {
                     left: 'prev,next today',
                     center: 'title',
@@ -600,16 +652,17 @@
                 displayEventEnd: true,
                 selectOverlap: false,
                 dayMaxEvents: true,
+                nowIndicator: true,
                 events: async (info, success, failure) => {
                     try {
                         const url = `/properties/{{ $property->id }}/availability?start=${info.startStr}&end=${info.endStr}`;
                         const res = await fetch(url);
                         const data = await res.json();
-                        const events = (data.booked_dates || []).map(r => ({
-                            title: 'Booked',
-                            start: r.check_in,
-                            end: r.check_out,
-                            allDay: true,
+                        const events = (data.events || []).map(ev => ({
+                            title: ev.title || 'Booked',
+                            start: ev.start,
+                            end: ev.end,
+                            allDay: !!ev.allDay,
                             className: 'booked'
                         }));
                         success(events);
@@ -619,22 +672,57 @@
                     }
                 },
                 select: function(arg) {
-                    // Apply to booking form
-                    const checkIn = document.querySelector('input[name="check_in"]');
-                    const checkOut = document.querySelector('input[name="check_out"]');
+                    const checkIn = document.querySelector('input[name="check_in_at"]');
+                    const checkOut = document.querySelector('input[name="check_out_at"]');
                     if (checkIn && checkOut) {
-                        checkIn.value = arg.startStr;
-                        // FullCalendar's select end is exclusive for allDay
-                        const endDate = new Date(arg.end);
-                        const endStr = endDate.toISOString().slice(0,10);
-                        checkOut.value = endStr;
+                        const fmt = (d) => {
+                            const tzOffset = new Date(d).getTimezoneOffset();
+                            const dt = new Date(new Date(d).getTime() - tzOffset * 60000);
+                            return dt.toISOString().slice(0,16); // local-friendly
+                        };
+                        checkIn.value = fmt(arg.start);
+                        checkOut.value = fmt(arg.end);
                     }
                 }
             });
 
-            calendar.render();
-        });
+            calendarModalInstance.render();
+        }
 
+        // Modal open/close logic
+        function openAvailability() {
+            const overlay = document.getElementById('availabilityOverlay');
+            if (!overlay) return;
+            overlay.classList.add('active');
+            if (!calendarModalInstance) {
+                initAvailabilityCalendar();
+            } else {
+                // In case container was hidden before
+                calendarModalInstance.updateSize();
+            }
+        }
+        function closeAvailability() {
+            const overlay = document.getElementById('availabilityOverlay');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('openAvailability')?.addEventListener('click', openAvailability);
+                document.getElementById('closeAvailability')?.addEventListener('click', closeAvailability);
+                document.getElementById('availabilityOverlay')?.addEventListener('click', (e) => { if (e.target.id === 'availabilityOverlay') closeAvailability(); });
+            });
+        } else {
+        // Close on Esc
+        document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') closeAvailability(); });
+
+            document.getElementById('openAvailability')?.addEventListener('click', openAvailability);
+            document.getElementById('closeAvailability')?.addEventListener('click', closeAvailability);
+            document.getElementById('availabilityOverlay')?.addEventListener('click', (e) => { if (e.target.id === 'availabilityOverlay') closeAvailability(); });
+        }
+
+        // Chat open function (used by Message Seller button)
+        function openChat(e) {
             if (e) e.preventDefault();
             const chatWindow = document.getElementById('chatWindow');
             const chatTrigger = document.getElementById('chatTrigger');
@@ -658,20 +746,23 @@
             if (!this.reportValidity()) return;
 
             const formData = new FormData(this);
-            const checkInVal = formData.get('check_in');
-            const checkOutVal = formData.get('check_out');
-            const checkIn = new Date(checkInVal);
-            const checkOut = new Date(checkOutVal);
-            const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
-            if (!nights || nights <= 0) {
-                alert('Please select valid check-in and check-out dates.');
+            const checkInVal = formData.get('check_in_at') || formData.get('check_in');
+            const checkOutVal = formData.get('check_out_at') || formData.get('check_out');
+            const start = new Date(checkInVal);
+            const end = new Date(checkOutVal);
+            const minutes = Math.round((end - start) / (1000 * 60));
+            if (!minutes || minutes <= 0) {
+                alert('Please select valid check-in and check-out times.');
                 return;
             }
 
             const bookingData = {
                 property_id: formData.get('property_id'),
-                check_in: checkInVal,
-                check_out: checkOutVal,
+                // Send both for compatibility; backend prioritizes *_at
+                check_in_at: formData.get('check_in_at') || null,
+                check_out_at: formData.get('check_out_at') || null,
+                check_in: formData.get('check_in') || null,
+                check_out: formData.get('check_out') || null,
                 guests: formData.get('guests'),
                 total_price: calculateTotalPrice()
             };
@@ -680,12 +771,14 @@
         });
 
         function calculateTotalPrice() {
-            const checkIn = new Date(document.querySelector('input[name="check_in"]').value);
-            const checkOut = new Date(document.querySelector('input[name="check_out"]').value);
-            const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+            const ci = document.querySelector('input[name="check_in_at"]').value || (document.querySelector('input[name="check_in"]').value + 'T15:00');
+            const co = document.querySelector('input[name="check_out_at"]').value || (document.querySelector('input[name="check_out"]').value + 'T11:00');
+            const checkIn = new Date(ci);
+            const checkOut = new Date(co);
+            const minutes = Math.max(0, Math.round((checkOut - checkIn) / (1000 * 60)));
             const pricePerNight = {{ $property->price ?? 299 }};
-
-            return nights * pricePerNight;
+            const perMinute = pricePerNight / 1440;
+            return Math.round(minutes * perMinute * 100) / 100;
         }
 
         async function initiateStripePayment(bookingData) {

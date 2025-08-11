@@ -26,38 +26,78 @@ class StripeController extends Controller
         try {
             $request->validate([
                 'property_id' => 'required|exists:properties,id',
-                'check_in' => 'required|date',
-                'check_out' => 'required|date|after:check_in',
+                // Support either date-only or datetime; front-end will send *_at for time slots
+                'check_in' => 'nullable|date',
+                'check_out' => 'nullable|date|after:check_in',
+                'check_in_at' => 'nullable|date',
+                'check_out_at' => 'nullable|date|after:check_in_at',
                 'guests' => 'required|integer|min:1',
                 'total_price' => 'required|numeric|min:1'
             ]);
 
             $property = Property::findOrFail($request->property_id);
-            
-            // Verify the total price calculation
-            $checkIn = new \DateTime($request->check_in);
-            $checkOut = new \DateTime($request->check_out);
-            $nights = $checkIn->diff($checkOut)->days;
-            $pricePerNight = $property->price ?? 299; // fallback to default if price missing
-            $calculatedTotal = $nights * $pricePerNight;
-            
-            if (abs($calculatedTotal - $request->total_price) > 0.01) {
+
+            // Determine mode and verify price
+            $pricePerNight = $property->price ?? 299;
+
+            if ($request->filled('check_in_at') && $request->filled('check_out_at')) {
+                $checkInAt = new \DateTime($request->check_in_at);
+                $checkOutAt = new \DateTime($request->check_out_at);
+                $minutes = max(1, (int) round(($checkOutAt->getTimestamp() - $checkInAt->getTimestamp()) / 60));
+                // Derive per-minute from nightly price (assume 24h = 1440min)
+                $pricePerMinute = $pricePerNight / 1440;
+                $calculatedTotal = round($minutes * $pricePerMinute, 2);
+                $nights = $minutes / 1440.0;
+            } else {
+                $checkIn = new \DateTime($request->check_in);
+                $checkOut = new \DateTime($request->check_out);
+                $nights = $checkIn->diff($checkOut)->days;
+                $calculatedTotal = $nights * $pricePerNight;
+                $checkInAt = new \DateTime($request->check_in . ' 15:00:00');
+                $checkOutAt = new \DateTime($request->check_out . ' 11:00:00');
+                $minutes = (int) round(($checkOutAt->getTimestamp() - $checkInAt->getTimestamp()) / 60);
+            }
+
+            if (abs($calculatedTotal - $request->total_price) > 0.99) { // allow rounding diff
                 return response()->json(['error' => 'Price mismatch'], 400);
+            }
+
+            // Prevent overlapping bookings
+            $overlap = Booking::where('property_id', $property->id)
+                ->where('status', '!=', 'cancelled')
+                ->where(function($q) use ($checkInAt, $checkOutAt) {
+                    $start = $checkInAt->format('Y-m-d H:i:s');
+                    $end = $checkOutAt->format('Y-m-d H:i:s');
+                    $q->whereBetween('check_in_at', [$start, $end])
+                      ->orWhereBetween('check_out_at', [$start, $end])
+                      ->orWhere(function($qq) use ($start, $end) {
+                          $qq->where('check_in_at', '<=', $start)
+                             ->where('check_out_at', '>=', $end);
+                      });
+                })
+                ->exists();
+
+            if ($overlap) {
+                return response()->json(['error' => 'Selected time is no longer available.'], 409);
             }
 
             // Create pending booking
             $booking = Booking::create([
                 'user_id' => Auth::id(),
                 'property_id' => $property->id,
-                'check_in' => $request->check_in,
-                'check_out' => $request->check_out,
+                'check_in' => isset($checkIn) ? $checkIn->format('Y-m-d') : $checkInAt->format('Y-m-d'),
+                'check_out' => isset($checkOut) ? $checkOut->format('Y-m-d') : $checkOutAt->format('Y-m-d'),
+                'check_in_at' => $checkInAt->format('Y-m-d H:i:s'),
+                'check_out_at' => $checkOutAt->format('Y-m-d H:i:s'),
                 'guests' => $request->guests,
-                'nights' => $nights,
-                'total_price' => $request->total_price,
+                'nights' => max(1, (int) ceil($nights)),
+                'duration_minutes' => $minutes,
+                'total_price' => $calculatedTotal,
                 'status' => 'pending'
             ]);
 
             // Create Stripe checkout session
+            $descNights = number_format($nights, 2);
             $session = Session::create([
                 'payment_method_types' => ['card'],
                 'line_items' => [[
@@ -65,10 +105,10 @@ class StripeController extends Controller
                         'currency' => 'usd',
                         'product_data' => [
                             'name' => $property->title,
-                            'description' => "Booking for {$nights} nights at {$property->location}",
+                            'description' => "Booking for {$descNights} nights at {$property->location}",
                             'images' => [$property->main_image ?? 'https://via.placeholder.com/400x300'],
                         ],
-                        'unit_amount' => $request->total_price * 100, // Stripe expects cents
+                        'unit_amount' => (int) round($calculatedTotal * 100), // cents
                     ],
                     'quantity' => 1,
                 ]],
@@ -79,6 +119,8 @@ class StripeController extends Controller
                     'booking_id' => $booking->id,
                     'property_id' => $property->id,
                     'user_id' => Auth::id(),
+                    'check_in_at' => $booking->check_in_at,
+                    'check_out_at' => $booking->check_out_at,
                 ],
                 'customer_email' => Auth::user()->email,
                 'billing_address_collection' => 'required',
